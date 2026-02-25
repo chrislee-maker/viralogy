@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --color-bg: #0a0a0b;
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-surface-raised: rgba(255, 255, 255, 0.06);
+  --color-text: #f0ede8;
+  --color-text-muted: rgba(240, 237, 232, 0.45);
+  --color-accent: #ff8c32;
+  --color-accent-end: #ff5e62;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-success: #50c878;
+  --color-error: #ff6b6b;
+
+  /* Spacing unit: 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── Typography ────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-feature-settings: "liga" 1, "kern" 1;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+code, kbd, pre, .font-mono {
+  font-family: "DM Mono", monospace;
+}
+
+/* ── Components ────────────────────────────────────────────── */
+@layer components {
+  .card {
+    @apply rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-5;
+  }
+
+  .btn-accent {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-end));
+    transition: opacity 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    opacity: 0.92;
+    box-shadow: 0 4px 16px rgba(255, 140, 50, 0.3);
+  }
+
+  .btn-accent:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .wordmark {
+    font-family: "DM Sans", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .wordmark-bolt {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .competitor-pill {
+    @apply inline-flex items-center gap-1 text-xs font-mono px-2.5 py-1 rounded-full;
+    background: rgba(255, 140, 50, 0.1);
+    border: 1px solid rgba(255, 140, 50, 0.25);
+    color: var(--color-accent);
+  }
+
+  .hook-card {
+    @apply rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-5;
+    transition: border-color 150ms ease, transform 150ms ease;
+  }
+
+  .hook-card:hover {
+    border-color: rgba(255, 140, 50, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .section-label {
+    @apply text-xs font-medium uppercase tracking-widest font-sans mb-1;
+    color: var(--color-text-muted);
+  }
+}
+
+/* ── Focus ─────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: rgba(255, 140, 50, 0.25);
+  color: var(--color-text);
+}
